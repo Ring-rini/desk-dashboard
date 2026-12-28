@@ -23,6 +23,10 @@
     line-height: 1.35;
     -webkit-text-size-adjust: 100%;
   }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
   .wrap-scroll {
     width: 100%;
     overflow-x: auto;
@@ -32,8 +36,8 @@
     max-width: 1024px;
     min-width: 780px;
     margin: 0 auto;
-    padding: 16px 18px 18px 18px;
-    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    padding: 12px 16px 16px 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
   .clearfix:after {
     content: "";
@@ -41,22 +45,88 @@
     clear: both;
   }
 
+  /* Live Korean Hot News Marquee Ticker */
+  .ticker-bar {
+    border: 1.5px solid #1B1D19;
+    background: #F4F6F1;
+    border-radius: 4px;
+    height: 36px;
+    line-height: 33px;
+    margin-bottom: 11px;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #1B1D19;
+    color: #F4F6F1;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 0 11px;
+    letter-spacing: -0.01em;
+    z-index: 2;
+    line-height: 33px;
+  }
+  .ticker-viewport {
+    margin-left: 88px;
+    height: 33px;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    -webkit-animation: marquee 90s linear infinite;
+    animation: marquee 90s linear infinite;
+  }
+  .ticker-track:hover,
+  .ticker-track:active {
+    -webkit-animation-play-state: paused;
+    animation-play-state: paused;
+  }
+  .ticker-item {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1B1D19;
+    margin-right: 34px;
+  }
+  .ticker-sep {
+    display: inline-block;
+    color: #7D8278;
+    margin-right: 34px;
+    font-weight: 400;
+  }
+  @-webkit-keyframes marquee {
+    0%   { -webkit-transform: translate3d(0, 0, 0); }
+    100% { -webkit-transform: translate3d(-100%, 0, 0); }
+  }
+  @keyframes marquee {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
+
   /* Top Bar */
   .topbar {
     border-bottom: 1.5px solid #1B1D19;
-    padding-bottom: 9px;
-    margin-bottom: 13px;
+    padding-bottom: 7px;
+    margin-bottom: 12px;
     overflow: hidden;
   }
   .topbar-left {
     float: left;
   }
   .loc-title {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.02em;
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
   }
   .loc-sub {
     font-size: 11px;
@@ -91,12 +161,12 @@
 
   /* Two Columns */
   .col-left {
-    width: 31%;
+    width: 37%;
     float: left;
     padding-right: 12px;
   }
   .col-right {
-    width: 69%;
+    width: 63%;
     float: left;
   }
 
@@ -105,18 +175,18 @@
     background: #F4F6F1;
     border: 1.5px solid #1B1D19;
     border-radius: 4px;
-    padding: 12px 14px;
+    padding: 13px 15px;
     margin-bottom: 12px;
   }
   .panel-head {
     border-bottom: 1px solid #1B1D19;
     padding-bottom: 5px;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
     overflow: hidden;
   }
   .panel-title {
     float: left;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
     margin: 0;
   }
@@ -127,107 +197,125 @@
     font-weight: 600;
   }
 
-  /* Clock + Current Weather (Left) */
+  /* HUGE Clock + Current Weather + Humidity/Wind (Left) */
   .date-line {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
+    letter-spacing: -0.01em;
   }
   .sun-line {
-    font-size: 11px;
+    font-size: 11.5px;
     color: #555951;
     margin-top: 3px;
   }
   .clock-wrap {
-    margin: 14px 0 12px 0;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #C6CAC0;
+    margin: 18px 0 18px 0;
+    padding-bottom: 16px;
+    border-bottom: 1.2px solid #C6CAC0;
     line-height: 1;
+    white-space: nowrap;
   }
   .clock-ampm {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 800;
     color: #4D5149;
-    margin-right: 5px;
+    margin-right: 6px;
+    vertical-align: baseline;
   }
   .clock-time {
-    font-size: 52px;
+    font-size: 72px;
     font-weight: 800;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.05em;
     font-variant-numeric: tabular-nums;
+    vertical-align: baseline;
   }
   .clock-sec {
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
     color: #555951;
-    margin-left: 3px;
+    margin-left: 4px;
     font-variant-numeric: tabular-nums;
+    vertical-align: baseline;
   }
 
-  .now-weather {
+  .now-wx-row {
+    overflow: hidden;
+    padding: 4px 0 14px 0;
+    border-bottom: 1.2px solid #C6CAC0;
+    margin-bottom: 12px;
+  }
+  .now-wx-icon-col {
+    float: left;
+    width: 34%;
     text-align: center;
-    padding: 10px 0 8px 0;
+    padding-top: 4px;
+  }
+  .now-wx-info-col {
+    float: left;
+    width: 66%;
+    padding-left: 6px;
   }
   .wx-icon-lg {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 4px auto;
-    display: block;
-  }
-  .wx-cond {
-    font-size: 14px;
-    font-weight: 800;
+    width: 68px;
+    height: 68px;
+    display: inline-block;
   }
   .wx-temp {
     font-size: 52px;
     font-weight: 800;
-    line-height: 1.05;
+    line-height: 1.0;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
-    margin-top: 2px;
+  }
+  .wx-cond {
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 4px;
   }
   .wx-detail {
     font-size: 12px;
     color: #43473F;
-    margin-top: 6px;
-    line-height: 1.45;
+    margin-top: 4px;
+    line-height: 1.4;
   }
 
-  /* Metrics Row (Top Right) */
-  .metrics-table {
+  /* Left Bottom Metrics (ONLY Humidity & Wind) */
+  .metrics-pair {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 7px 0;
-    margin: 0 -7px 12px -7px;
-    width: calc(100% + 14px);
+    border-spacing: 8px 0;
+    margin: 0 -8px;
+    width: calc(100% + 16px);
     table-layout: fixed;
   }
-  .metrics-table td {
+  .metrics-pair td {
     border: 1.5px solid #1B1D19;
-    background: #F4F6F1;
+    background: #EAEDE6;
     border-radius: 4px;
-    padding: 8px 10px;
+    padding: 10px 12px;
     vertical-align: top;
   }
   .metric-lbl {
-    font-size: 10.5px;
+    font-size: 11px;
     color: #4D5149;
     font-weight: 700;
   }
   .metric-val {
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 800;
     margin-top: 3px;
     letter-spacing: -0.02em;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
   .metric-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     margin-top: 2px;
     color: #2B2E28;
   }
 
-  /* Hourly Sparkline */
+  /* Hourly Forecast (Top Right) */
   .hour-table {
     width: 100%;
     border-collapse: collapse;
@@ -235,24 +323,27 @@
     text-align: center;
   }
   .hour-table td {
-    padding: 1px 0;
-    font-size: 11px;
+    padding: 2px 0;
+    font-size: 12px;
   }
   .hour-time {
     font-weight: 800;
   }
-  .hour-cond {
-    font-size: 10px;
-    color: #4D5149;
+  .hour-icon svg {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    vertical-align: middle;
   }
   .hour-pop {
-    font-size: 10.5px;
+    font-size: 11.5px;
     color: #555951;
+    font-weight: 600;
   }
   .spark-wrap {
     width: 100%;
-    height: 76px;
-    margin: 4px 0;
+    height: 92px;
+    margin: 4px 0 2px 0;
   }
   .spark-wrap svg {
     width: 100%;
@@ -260,23 +351,14 @@
     display: block;
   }
 
-  /* Bottom Split: Weekly + Monthly Calendar */
-  .bot-left {
-    width: 52%;
-    float: left;
-    padding-right: 10px;
-  }
-  .bot-right {
-    width: 48%;
-    float: left;
-  }
+  /* Weekly Forecast (Bottom Right - Full Width, Icons only!) */
   .week-table {
     width: 100%;
     border-collapse: collapse;
   }
   .week-table td {
-    padding: 6px 2px;
-    font-size: 11.5px;
+    padding: 8px 4px;
+    font-size: 13px;
     vertical-align: middle;
     border-bottom: 1px solid #DDE0D8;
   }
@@ -285,94 +367,52 @@
   }
   .wk-day {
     font-weight: 800;
-    width: 66px;
+    width: 96px;
     white-space: nowrap;
   }
-  .wk-cond {
-    color: #43473F;
-    width: 48px;
-    white-space: nowrap;
-    font-size: 11px;
+  .wk-icon-cell {
+    width: 44px;
+    text-align: center;
+  }
+  .wk-icon-cell svg {
+    width: 26px;
+    height: 26px;
+    display: inline-block;
+    vertical-align: middle;
   }
   .wk-pop {
     color: #555951;
-    width: 34px;
+    width: 68px;
     text-align: right;
     font-variant-numeric: tabular-nums;
-    font-size: 10.5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding-right: 14px;
+    white-space: nowrap;
   }
   .wk-lo, .wk-hi {
-    width: 26px;
+    width: 40px;
     text-align: center;
-    font-weight: 700;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
+    font-size: 14px;
   }
   .wk-bar-cell {
-    width: 58px;
-    padding: 0 4px;
+    padding: 0 10px;
   }
   .wk-bar-bg {
     width: 100%;
-    height: 6px;
+    height: 8px;
     background: #D4D7CE;
-    border-radius: 3px;
+    border-radius: 4px;
     position: relative;
   }
   .wk-bar-fill {
     position: absolute;
     top: 0;
-    height: 6px;
+    height: 8px;
     background: #1B1D19;
-    border-radius: 3px;
-  }
-
-  /* Mini Calendar */
-  .cal-btn {
-    display: inline-block;
-    border: 1px solid #1B1D19;
-    background: #EAEDE6;
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 2px;
-    cursor: pointer;
-    margin-left: 3px;
-  }
-  .cal-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    text-align: center;
-    font-size: 11.5px;
-  }
-  .cal-table th {
-    padding: 4px 0 6px 0;
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #4D5149;
-    border-bottom: 1px solid #C6CAC0;
-  }
-  .cal-table td {
-    height: 31px;
-    font-weight: 700;
-    vertical-align: middle;
-  }
-  .cal-table td.other {
-    color: #A4A89E;
-    font-weight: 400;
-  }
-  .cal-table td.today span {
-    display: inline-block;
-    width: 24px;
-    height: 24px;
-    line-height: 24px;
-    background: #1B1D19;
-    color: #F4F6F1;
-    border-radius: 3px;
-    font-weight: 800;
-  }
-  .cal-table td.sun {
-    text-decoration: underline;
+    border-radius: 4px;
   }
 
   /* Footer */
@@ -392,6 +432,16 @@
 <div class="wrap-scroll">
 <div class="board">
 
+  <!-- TOP SCROLLING KOREAN HOT NEWS MARQUEE -->
+  <div class="ticker-bar">
+    <div class="ticker-label">실시간 핫뉴스</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="newsTrack">
+        <span class="ticker-item">한국 주요 뉴스를 불러오는 중이에요...</span>
+      </div>
+    </div>
+  </div>
+
   <!-- TOP BAR -->
   <div class="topbar clearfix">
     <div class="topbar-left">
@@ -401,66 +451,52 @@
     <div class="topbar-right">
       <span class="pill-btn active" id="btnJeju" onclick="selectPlace('jeju')">제주 한림</span>
       <span class="pill-btn" id="btnGumi" onclick="selectPlace('gumi')">구미</span>
-      <span class="pill-btn" id="secToggle" onclick="toggleSeconds()">초 표시 ON</span>
-      <span class="pill-btn" onclick="fetchWeather()">새로고침</span>
+      <span class="pill-btn" id="secToggle" onclick="toggleSeconds()">초 표시 OFF</span>
+      <span class="pill-btn" onclick="refreshAll()">새로고침</span>
     </div>
   </div>
 
   <!-- MAIN TWO COLUMNS -->
   <div class="clearfix">
 
-    <!-- LEFT COLUMN -->
+    <!-- LEFT COLUMN: BIG CLOCK + CURRENT WEATHER + HUMIDITY/WIND -->
     <div class="col-left">
-      <div class="panel">
+      <div class="panel" style="margin-bottom:0;">
         <div class="date-line" id="dateLine">2026년 12월 28일 (월)</div>
         <div class="sun-line" id="sunLine">일출 --:-- · 일몰 --:--</div>
 
         <div class="clock-wrap">
-          <span class="clock-ampm" id="clockAmpm">오후</span><span class="clock-time" id="clockTime">--:--</span><span class="clock-sec" id="clockSec">00</span>
+          <span class="clock-ampm" id="clockAmpm">오후</span><span class="clock-time" id="clockTime">--:--</span><span class="clock-sec" id="clockSec" style="display:none;">00</span>
         </div>
 
-        <div class="now-weather">
-          <div id="nowIcon"></div>
-          <div class="wx-cond" id="nowCond">확인 중</div>
-          <div class="wx-temp" id="nowTemp">--°</div>
-          <div class="wx-detail" id="nowRange">최고 --° / 최저 --°<br>체감 --° · 강수 --%</div>
+        <div class="now-wx-row clearfix">
+          <div class="now-wx-icon-col" id="nowIcon"></div>
+          <div class="now-wx-info-col">
+            <div class="wx-temp" id="nowTemp">--°</div>
+            <div class="wx-cond" id="nowCond">확인 중</div>
+            <div class="wx-detail" id="nowRange">최고 --° / 최저 --°<br>체감 --° · 강수 --%</div>
+          </div>
         </div>
+
+        <table class="metrics-pair">
+          <tr>
+            <td>
+              <div class="metric-lbl">습도</div>
+              <div class="metric-val" id="humVal">--</div>
+              <div class="metric-tag" id="humGrade">-</div>
+            </td>
+            <td>
+              <div class="metric-lbl">풍속</div>
+              <div class="metric-val" id="windVal">--</div>
+              <div class="metric-tag" id="windGrade">-</div>
+            </td>
+          </tr>
+        </table>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN -->
+    <!-- RIGHT COLUMN: HOURLY (TOP) + 7-DAY FORECAST (BOTTOM) -->
     <div class="col-right">
-
-      <!-- METRICS STRIP -->
-      <table class="metrics-table">
-        <tr>
-          <td>
-            <div class="metric-lbl">미세먼지 (PM10)</div>
-            <div class="metric-val" id="pm10Val">--</div>
-            <div class="metric-tag" id="pm10Grade">-</div>
-          </td>
-          <td>
-            <div class="metric-lbl">초미세 (PM2.5)</div>
-            <div class="metric-val" id="pm25Val">--</div>
-            <div class="metric-tag" id="pm25Grade">-</div>
-          </td>
-          <td>
-            <div class="metric-lbl">자외선 지수</div>
-            <div class="metric-val" id="uvVal">--</div>
-            <div class="metric-tag" id="uvGrade">-</div>
-          </td>
-          <td>
-            <div class="metric-lbl">습도</div>
-            <div class="metric-val" id="humVal">--</div>
-            <div class="metric-tag" id="humGrade">-</div>
-          </td>
-          <td>
-            <div class="metric-lbl">풍속</div>
-            <div class="metric-val" id="windVal">--</div>
-            <div class="metric-tag" id="windGrade">-</div>
-          </td>
-        </tr>
-      </table>
 
       <!-- HOURLY FORECAST -->
       <div class="panel">
@@ -473,38 +509,13 @@
         <table class="hour-table" id="hourBot"></table>
       </div>
 
-      <!-- BOTTOM SPLIT: WEEKLY + CALENDAR -->
-      <div class="clearfix">
-        <div class="bot-left">
-          <div class="panel" style="margin-bottom:0;">
-            <div class="panel-head">
-              <div class="panel-title">주간 날씨 (7일 예보)</div>
-              <div class="panel-meta">최저 / 최고</div>
-            </div>
-            <table class="week-table" id="weekTable"></table>
-          </div>
+      <!-- 7-DAY FORECAST (ICONS) -->
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <div class="panel-title">주간 날씨 (7일 예보)</div>
+          <div class="panel-meta">강수확률 · 최저 / 최고</div>
         </div>
-
-        <div class="bot-right">
-          <div class="panel" style="margin-bottom:0;">
-            <div class="panel-head">
-              <div class="panel-title" id="calTitle">2026년 12월</div>
-              <div class="panel-meta">
-                <span class="cal-btn" onclick="shiftMonth(-1)">&lt;</span>
-                <span class="cal-btn" onclick="goToday()">오늘</span>
-                <span class="cal-btn" onclick="shiftMonth(1)">&gt;</span>
-              </div>
-            </div>
-            <table class="cal-table">
-              <thead>
-                <tr>
-                  <th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th>
-                </tr>
-              </thead>
-              <tbody id="calBody"></tbody>
-            </table>
-          </div>
-        </div>
+        <table class="week-table" id="weekTable"></table>
       </div>
 
     </div>
@@ -513,7 +524,7 @@
   <!-- FOOTER -->
   <div class="footer clearfix" style="margin-top:12px;">
     <div class="footer-left">
-      데이터: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> (날씨 · 대기질)
+      날씨: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> · 뉴스: Google 뉴스 한국 헤드라인
     </div>
     <div class="footer-right">
       자동 갱신: 30분마다 · 시계 실시간 작동
@@ -530,9 +541,7 @@
     gumi: { name: '경북 구미시', lat: 36.1195, lon: 128.3446 }
   };
   var currentPlace = 'jeju';
-  var showSeconds = true;
-  var calYear = new Date().getFullYear();
-  var calMonth = new Date().getMonth();
+  var showSeconds = false; // Bigger cleaner clock by default
 
   function pad2(n) {
     return n < 10 ? '0' + n : '' + n;
@@ -561,60 +570,8 @@
   window.toggleSeconds = function() {
     showSeconds = !showSeconds;
     document.getElementById('secToggle').innerHTML = showSeconds ? '초 표시 ON' : '초 표시 OFF';
+    document.getElementById('clockTime').style.fontSize = showSeconds ? '58px' : '72px';
     updateClock();
-  };
-
-  function renderCalendar() {
-    var now = new Date();
-    var ty = now.getFullYear();
-    var tm = now.getMonth();
-    var td = now.getDate();
-
-    document.getElementById('calTitle').innerHTML = calYear + '년 ' + (calMonth + 1) + '월';
-    var startDow = new Date(calYear, calMonth, 1).getDay();
-    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-    var daysInPrev = new Date(calYear, calMonth, 0).getDate();
-    var totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
-    var html = '';
-    for (var c = 0; c < totalCells; c++) {
-      if (c % 7 === 0) html += '<tr>';
-      var dayNum;
-      var cls = '';
-      var isCur = false;
-      if (c < startDow) {
-        dayNum = daysInPrev - startDow + c + 1;
-        cls = 'other';
-      } else if (c >= startDow + daysInMonth) {
-        dayNum = c - startDow - daysInMonth + 1;
-        cls = 'other';
-      } else {
-        dayNum = c - startDow + 1;
-        isCur = true;
-      }
-      if (isCur && calYear === ty && calMonth === tm && dayNum === td) {
-        cls += ' today';
-      }
-      if (c % 7 === 0 && isCur) {
-        cls += ' sun';
-      }
-      html += '<td class="' + cls + '"><span>' + dayNum + '</span></td>';
-      if (c % 7 === 6) html += '</tr>';
-    }
-    document.getElementById('calBody').innerHTML = html;
-  }
-
-  window.shiftMonth = function(delta) {
-    calMonth += delta;
-    if (calMonth < 0) { calMonth = 11; calYear--; }
-    if (calMonth > 11) { calMonth = 0; calYear++; }
-    renderCalendar();
-  };
-
-  window.goToday = function() {
-    var now = new Date();
-    calYear = now.getFullYear();
-    calMonth = now.getMonth();
-    renderCalendar();
   };
 
   function wmoText(code) {
@@ -632,55 +589,49 @@
     return '흐림';
   }
 
-  function wmoShort(code) {
-    if (code === 0 || code === 1) return '맑음';
-    if (code === 2) return '구름';
-    if (code === 3 || code === 45 || code === 48) return '흐림';
-    if (code >= 51 && code <= 57) return '이슬비';
-    if (code >= 61 && code <= 67 || (code >= 80 && code <= 82)) return '비';
-    if (code >= 71 && code <= 86) return '눈';
-    if (code >= 95) return '뇌우';
-    return '흐림';
-  }
-
-  function wmoSvg(code) {
+  function wmoSvg(code, cls) {
+    var c = cls ? ' class="' + cls + '"' : '';
+    // Sunny / Mostly Clear
     if (code === 0 || code === 1) {
-      return '<svg class="wx-icon-lg" viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="2.8" stroke-linecap="round">' +
+      return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.2" stroke-linecap="round">' +
         '<circle cx="32" cy="32" r="11"/>' +
         '<path d="M32 8v7M32 49v7M8 32h7M49 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5"/></svg>';
     }
-    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-      return '<svg class="wx-icon-lg" viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M18 36h28a9 9 0 0 0 1-17.9A13 13 0 0 0 22 16a10 10 0 0 0-4 20z"/>' +
-        '<path d="M22 44l-3 9M33 44l-3 9M44 44l-3 9"/></svg>';
+    // Partly Cloudy
+    if (code === 2) {
+      return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="24" cy="23" r="8"/>' +
+        '<path d="M24 9v4M12 23H8M15 14l2.5 2.5M33 14l-2.5 2.5"/>' +
+        '<path d="M22 46h25a9 9 0 0 0 1-17.9A12 12 0 0 0 25 27a9 9 0 0 0-3 19z" fill="#F4F6F1"/></svg>';
     }
+    // Thunderstorm
+    if (code >= 95) {
+      return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M18 34h28a9 9 0 0 0 1-17.9A13 13 0 0 0 22 14a10 10 0 0 0-4 20z"/>' +
+        '<path d="M34 36l-7 11h8l-4 11"/></svg>';
+    }
+    // Snow
     if (code >= 71 && code <= 86) {
-      return '<svg class="wx-icon-lg" viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
+      return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M18 36h28a9 9 0 0 0 1-17.9A13 13 0 0 0 22 16a10 10 0 0 0-4 20z"/>' +
-        '<circle cx="24" cy="46" r="1.8" fill="#1B1D19"/><circle cx="33" cy="51" r="1.8" fill="#1B1D19"/><circle cx="42" cy="46" r="1.8" fill="#1B1D19"/></svg>';
+        '<circle cx="23" cy="46" r="2.2" fill="#1B1D19"/><circle cx="32" cy="52" r="2.2" fill="#1B1D19"/><circle cx="41" cy="46" r="2.2" fill="#1B1D19"/></svg>';
     }
-    return '<svg class="wx-icon-lg" viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M18 40h29a9 9 0 0 0 1-17.9A13 13 0 0 0 23 20a10 10 0 0 0-5 20z"/></svg>';
+    // Rain / Drizzle / Shower
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+      return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M18 35h28a9 9 0 0 0 1-17.9A13 13 0 0 0 22 15a10 10 0 0 0-4 20z"/>' +
+        '<path d="M22 43l-3 10M33 43l-3 10M44 43l-3 10"/></svg>';
+    }
+    // Fog
+    if (code === 45 || code === 48) {
+      return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.2" stroke-linecap="round">' +
+        '<path d="M12 24h40M16 34h32M12 44h40"/></svg>';
+    }
+    // Overcast / Cloudy
+    return '<svg' + c + ' viewBox="0 0 64 64" fill="none" stroke="#1B1D19" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M18 42h29a9 9 0 0 0 1-17.9A13 13 0 0 0 23 22a10 10 0 0 0-5 20z"/></svg>';
   }
 
-  function pm10Grade(v) {
-    if (v <= 30) return '좋음';
-    if (v <= 80) return '보통';
-    if (v <= 150) return '나쁨';
-    return '매우 나쁨';
-  }
-  function pm25Grade(v) {
-    if (v <= 15) return '좋음';
-    if (v <= 35) return '보통';
-    if (v <= 75) return '나쁨';
-    return '매우 나쁨';
-  }
-  function uvGrade(v) {
-    if (v < 3) return '낮음';
-    if (v < 6) return '보통';
-    if (v < 8) return '높음';
-    return '매우 높음';
-  }
   function humGrade(v) {
     if (v < 40) return '건조';
     if (v <= 65) return '쾌적';
@@ -712,6 +663,38 @@
     xhr.send();
   }
 
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fetchNews() {
+    var rssUrl = 'https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko';
+    var apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+    xhrGet(apiUrl, function(err, data) {
+      var track = document.getElementById('newsTrack');
+      if (err || !data || !data.items || !data.items.length) {
+        track.innerHTML = '<span class="ticker-item">실시간 뉴스를 불러오지 못했어요. 잠시 후 다시 시도합니다.</span>';
+        return;
+      }
+      var parts = [];
+      var maxItems = data.items.length > 12 ? 12 : data.items.length;
+      for (var i = 0; i < maxItems; i++) {
+        var it = data.items[i];
+        var title = escapeHtml(it.title || '');
+        var link = escapeHtml(it.link || '#');
+        parts.push('<a class="ticker-item" href="' + link + '" target="_blank">' + title + '</a>');
+        if (i < maxItems - 1) {
+          parts.push('<span class="ticker-sep">•</span>');
+        }
+      }
+      track.innerHTML = parts.join('');
+    });
+  }
+
   window.selectPlace = function(key) {
     currentPlace = key;
     document.getElementById('btnJeju').className = key === 'jeju' ? 'pill-btn active' : 'pill-btn';
@@ -724,12 +707,9 @@
     var p = PLACES[currentPlace];
     var wxUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon +
       '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
-      '&hourly=temperature_2m,precipitation_probability,weather_code,uv_index' +
+      '&hourly=temperature_2m,precipitation_probability,weather_code' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset' +
       '&wind_speed_unit=ms&timezone=Asia%2FSeoul';
-
-    var aqUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + p.lat + '&longitude=' + p.lon +
-      '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
 
     xhrGet(wxUrl, function(err, data) {
       if (err || !data || !data.current) {
@@ -749,9 +729,9 @@
           '일출 ' + daily.sunrise[0].slice(11, 16) + ' · 일몰 ' + daily.sunset[0].slice(11, 16);
       }
 
-      document.getElementById('nowIcon').innerHTML = wmoSvg(cur.weather_code);
+      document.getElementById('nowIcon').innerHTML = wmoSvg(cur.weather_code, 'wx-icon-lg');
       document.getElementById('nowCond').innerHTML = wmoText(cur.weather_code);
-      document.getElementById('nowTemp').innerHTML = Math.round(cur.temperature_2m * 10) / 10 + '°';
+      document.getElementById('nowTemp').innerHTML = (Math.round(cur.temperature_2m * 10) / 10) + '°';
       document.getElementById('nowRange').innerHTML =
         '최고 ' + Math.round(daily.temperature_2m_max[0]) + '° / 최저 ' + Math.round(daily.temperature_2m_min[0]) + '°<br>' +
         '체감 ' + Math.round(cur.apparent_temperature) + '° · 강수 ' + (daily.precipitation_probability_max[0] || 0) + '%';
@@ -771,9 +751,6 @@
           break;
         }
       }
-      var curUv = hourly.uv_index[startIdx] || 0;
-      document.getElementById('uvVal').innerHTML = (Math.round(curUv * 10) / 10);
-      document.getElementById('uvGrade').innerHTML = uvGrade(curUv);
 
       // 8 points at 3-hour interval
       var pts = [];
@@ -784,13 +761,13 @@
             label: hourly.time[idx].slice(11, 13) + '시',
             temp: Math.round(hourly.temperature_2m[idx]),
             pop: hourly.precipitation_probability[idx] || 0,
-            cond: wmoShort(hourly.weather_code[idx])
+            code: hourly.weather_code[idx]
           });
         }
       }
       renderHourly(pts);
 
-      // 7-day forecast
+      // 7-day forecast (icons!)
       var daysArr = [];
       var wds = ['일', '월', '화', '수', '목', '금', '토'];
       for (i = 0; i < 7 && i < daily.time.length; i++) {
@@ -800,7 +777,7 @@
         var dLabel = (i === 0 ? '오늘 ' : wds[dObj.getDay()] + ' ') + '(' + parseInt(parts[1], 10) + '.' + parseInt(parts[2], 10) + ')';
         daysArr.push({
           day: dLabel,
-          cond: wmoShort(daily.weather_code[i]),
+          code: daily.weather_code[i],
           pop: daily.precipitation_probability_max[i] || 0,
           low: Math.round(daily.temperature_2m_min[i]),
           high: Math.round(daily.temperature_2m_max[i])
@@ -808,22 +785,17 @@
       }
       renderWeekly(daysArr);
     });
+  };
 
-    xhrGet(aqUrl, function(err, data) {
-      if (err || !data || !data.current) return;
-      var pm10 = Math.round(data.current.pm10);
-      var pm25 = Math.round(data.current.pm2_5);
-      document.getElementById('pm10Val').innerHTML = pm10 + ' µg/m³';
-      document.getElementById('pm10Grade').innerHTML = pm10Grade(pm10);
-      document.getElementById('pm25Val').innerHTML = pm25 + ' µg/m³';
-      document.getElementById('pm25Grade').innerHTML = pm25Grade(pm25);
-    });
+  window.refreshAll = function() {
+    fetchWeather();
+    fetchNews();
   };
 
   function renderHourly(hs) {
     if (!hs.length) return;
     var topHtml = '<tr>';
-    var condHtml = '<tr>';
+    var iconHtml = '<tr>';
     var botHtml = '<tr>';
     var minT = hs[0].temp;
     var maxT = hs[0].temp;
@@ -833,9 +805,9 @@
       if (hs[i].temp > maxT) maxT = hs[i].temp;
     }
     if (maxT === minT) { maxT += 2; minT -= 2; }
-    var W = 500;
-    var H = 76;
-    var padX = 30;
+    var W = 560;
+    var H = 92;
+    var padX = 34;
     var stepX = (W - padX * 2) / (hs.length - 1);
     var polyPts = [];
     var circles = '';
@@ -843,22 +815,22 @@
     for (i = 0; i < hs.length; i++) {
       var x = padX + i * stepX;
       var ratio = (hs[i].temp - minT) / (maxT - minT);
-      var y = H - 14 - ratio * (H - 36);
+      var y = H - 16 - ratio * (H - 42);
       polyPts.push(x.toFixed(1) + ',' + y.toFixed(1));
-      circles += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#1B1D19"/>';
-      labels += '<text x="' + x.toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1D19">' + hs[i].temp + '°</text>';
+      circles += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="#1B1D19"/>';
+      labels += '<text x="' + x.toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1D19">' + hs[i].temp + '°</text>';
       topHtml += '<td class="hour-time">' + hs[i].label + '</td>';
-      condHtml += '<td class="hour-cond">' + hs[i].cond + '</td>';
+      iconHtml += '<td class="hour-icon">' + wmoSvg(hs[i].code, '') + '</td>';
       botHtml += '<td class="hour-pop">' + hs[i].pop + '%</td>';
     }
     topHtml += '</tr>';
-    condHtml += '</tr>';
+    iconHtml += '</tr>';
     botHtml += '</tr>';
-    document.getElementById('hourTop').innerHTML = topHtml + condHtml;
+    document.getElementById('hourTop').innerHTML = topHtml + iconHtml;
     document.getElementById('hourBot').innerHTML = botHtml;
     document.getElementById('sparkWrap').innerHTML =
       '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
-      '<polyline fill="none" stroke="#1B1D19" stroke-width="2.2" points="' + polyPts.join(' ') + '"/>' +
+      '<polyline fill="none" stroke="#1B1D19" stroke-width="2.5" points="' + polyPts.join(' ') + '"/>' +
       circles + labels + '</svg>';
   }
 
@@ -881,7 +853,7 @@
       if (widthPct < 10) widthPct = 10;
       html += '<tr>' +
         '<td class="wk-day">' + d.day + '</td>' +
-        '<td class="wk-cond">' + d.cond + '</td>' +
+        '<td class="wk-icon-cell">' + wmoSvg(d.code, '') + '</td>' +
         '<td class="wk-pop">' + d.pop + '%</td>' +
         '<td class="wk-lo">' + d.low + '°</td>' +
         '<td class="wk-bar-cell"><div class="wk-bar-bg"><div class="wk-bar-fill" style="left:' + leftPct.toFixed(1) + '%;width:' + widthPct.toFixed(1) + '%;"></div></div></td>' +
@@ -893,9 +865,8 @@
 
   updateClock();
   setInterval(updateClock, 1000);
-  renderCalendar();
-  fetchWeather();
-  setInterval(fetchWeather, 30 * 60 * 1000); // Auto-refresh every 30 minutes
+  refreshAll();
+  setInterval(refreshAll, 30 * 60 * 1000);
 })();
 </script>
 </body>
